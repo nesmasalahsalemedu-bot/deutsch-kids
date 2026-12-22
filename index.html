@@ -1,0 +1,842 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#6d28d9">
+<title>Deutsch Kids — ألماني للولاد</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f4f1ff; --bg2:#ece5ff; --card:#ffffff; --ink:#231a4d; --muted:#6b6489;
+  --brand:#6d28d9; --brand2:#9333ea; --gold:#f59e0b; --ok:#16a34a; --okbg:#dcfce7;
+  --bad:#dc2626; --badbg:#fee2e2; --line:#e6e0f7; --shadow:0 6px 18px rgba(60,30,120,.10);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{
+  font-family:'Cairo',system-ui,-apple-system,'Segoe UI',Tahoma,sans-serif;
+  background:linear-gradient(180deg,#f7f4ff 0%,#efe8ff 100%);
+  color:var(--ink); min-height:100vh; font-size:16px; line-height:1.5;
+  -webkit-font-smoothing:antialiased;
+}
+#app{max-width:480px;margin:0 auto;padding:0 0 88px;min-height:100vh;position:relative}
+.de{direction:ltr;unicode-bidi:isolate;display:inline-block;font-weight:700}
+button{font-family:inherit;cursor:pointer;border:0;background:none;color:inherit;font-size:inherit}
+.screen{display:none;animation:fade .18s ease}
+.screen.on{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+
+/* ---------- welcome / student picker ---------- */
+.hero{padding:28px 20px 18px;text-align:center;background:linear-gradient(160deg,#6d28d9,#9333ea 55%,#c026d3);color:#fff;border-radius:0 0 28px 28px;box-shadow:var(--shadow)}
+.hero h1{margin:6px 0 4px;font-size:26px;font-weight:900;letter-spacing:.2px}
+.hero p{margin:0;opacity:.92;font-size:14px}
+.hero .flag{font-size:34px;line-height:1}
+.wrap{padding:16px}
+.students{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:6px}
+.stu{background:var(--card);border-radius:18px;padding:14px 12px;box-shadow:var(--shadow);text-align:center;border:2px solid transparent;transition:.15s}
+.stu:active{transform:scale(.97)}
+.stu .av{width:56px;height:56px;border-radius:50%;margin:0 auto 8px;display:grid;place-items:center;font-size:26px;color:#fff;font-weight:900}
+.stu .nm{font-weight:700;font-size:15px}
+.stu .gd{font-size:12px;color:var(--muted)}
+.stu.add{border:2px dashed #c9b8f5;background:#fbf9ff;display:grid;place-items:center;min-height:132px;color:var(--brand);font-weight:700}
+.stu.add .plus{font-size:30px;display:block;line-height:1}
+.section-title{font-size:13px;font-weight:700;color:var(--muted);margin:18px 4px 8px;letter-spacing:.3px}
+
+/* ---------- forms ---------- */
+label.f{display:block;font-size:13px;font-weight:700;color:var(--muted);margin:14px 4px 6px}
+input.t,select.t{width:100%;padding:14px;border-radius:14px;border:2px solid var(--line);background:#fff;font-size:16px;font-family:inherit;color:var(--ink)}
+input.t:focus,select.t:focus{outline:none;border-color:var(--brand)}
+.colors{display:flex;gap:10px;margin-top:8px}
+.colors button{width:40px;height:40px;border-radius:50%;border:3px solid transparent}
+.colors button.sel{border-color:var(--ink);transform:scale(1.08)}
+.btn{display:block;width:100%;padding:16px;border-radius:16px;background:var(--brand);color:#fff;font-weight:800;font-size:17px;box-shadow:0 6px 0 #4c1d95;transition:.08s;margin-top:18px}
+.btn:active{transform:translateY(3px);box-shadow:0 3px 0 #4c1d95}
+.btn.ghost{background:#fff;color:var(--brand);border:2px solid var(--line);box-shadow:none}
+.btn.gold{background:var(--gold);box-shadow:0 6px 0 #b45309;color:#3b2400}
+.btn:disabled{opacity:.45;box-shadow:none;transform:none}
+
+/* ---------- home ---------- */
+.top{display:flex;align-items:center;gap:10px;padding:14px 16px 6px}
+.top .av{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:900;font-size:18px;flex:none}
+.top .who{flex:1;min-width:0}
+.top .who b{display:block;font-size:15px;line-height:1.2}
+.top .who span{font-size:12px;color:var(--muted)}
+.pill{display:inline-flex;align-items:center;gap:4px;background:#fff;border-radius:999px;padding:6px 10px;font-size:13px;font-weight:800;box-shadow:var(--shadow)}
+.pill.xp{color:var(--gold)} .pill.st{color:#ea580c}
+.card{background:var(--card);border-radius:20px;padding:16px;box-shadow:var(--shadow);margin:12px 16px}
+.card h3{margin:0 0 10px;font-size:16px;font-weight:900}
+.goalring{display:flex;align-items:center;gap:14px}
+.ring{width:74px;height:74px;flex:none;position:relative}
+.ring svg{transform:rotate(-90deg)}
+.ring .txt{position:absolute;inset:0;display:grid;place-items:center;font-size:12px;font-weight:800;line-height:1.1;text-align:center}
+.block{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px dashed var(--line)}
+.block:last-child{border-bottom:0}
+.block .num{width:26px;height:26px;border-radius:9px;background:#f3ecff;color:var(--brand);display:grid;place-items:center;font-size:12px;font-weight:900;flex:none}
+.block.done .num{background:var(--okbg);color:var(--ok)}
+.block .tx{flex:1;font-size:14px;font-weight:600}
+.block .tx small{display:block;color:var(--muted);font-weight:400;font-size:12px}
+.block .tick{font-size:16px}
+/* ---------- path / lessons ---------- */
+.lesson{display:flex;align-items:center;gap:12px;background:#fff;border-radius:18px;padding:12px 14px;box-shadow:var(--shadow);margin-bottom:10px}
+.lesson .ic{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;font-size:20px;flex:none;background:#f3ecff}
+.lesson .tx{flex:1;min-width:0}
+.lesson .tx b{display:block;font-size:14.5px}
+.lesson .tx span{font-size:12px;color:var(--muted)}
+.lesson.lock{opacity:.62}
+.lesson.now{border:2px solid var(--brand);background:linear-gradient(180deg,#fff,#faf6ff)}
+.lesson .go{font-size:12px;font-weight:800;color:#fff;background:var(--brand);padding:8px 12px;border-radius:12px;flex:none}
+
+/* ---------- session ---------- */
+.shead{position:sticky;top:0;z-index:5;background:#fff;padding:12px 16px 10px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:12px}
+.shead .x{font-size:20px;color:var(--muted);padding:4px 6px}
+.bar{flex:1;height:12px;background:#eee8fb;border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,#a855f7,#6d28d9);border-radius:99px;transition:width .3s}
+.timer{font-size:12px;font-weight:800;color:var(--brand);background:#f3ecff;padding:5px 9px;border-radius:10px;flex:none}
+.qwrap{padding:16px}
+.qtitle{font-size:17px;font-weight:800;color:var(--ink);margin:2px 0 12px}
+.qbig{font-size:30px;font-weight:900;text-align:center;margin:18px 0 6px;line-height:1.25}
+.qpr{text-align:center;color:var(--muted);font-size:14px;margin-bottom:6px}
+.speak{display:flex;align-items:center;justify-content:center;gap:8px;margin:10px auto 0;background:#f3ecff;color:var(--brand);border-radius:14px;padding:10px 16px;font-weight:800;font-size:14px}
+.speak:active{transform:scale(.97)}
+.opts{display:grid;gap:10px;margin-top:20px}
+.opt{background:#fff;border:2px solid var(--line);border-radius:16px;padding:15px 14px;font-size:16px;font-weight:700;text-align:right;display:flex;align-items:center;gap:10px;transition:.12s;box-shadow:0 2px 0 #eee8fb}
+.opt:active{transform:scale(.99)}
+.opt.sel{border-color:var(--brand);background:#f7f2ff}
+.opt.ok{border-color:var(--ok);background:var(--okbg);color:#14532d}
+.opt.bad{border-color:var(--bad);background:var(--badbg);color:#7f1d1d}
+.opt .k{width:26px;height:26px;border-radius:8px;background:#f3ecff;color:var(--brand);display:grid;place-items:center;font-size:13px;font-weight:900;flex:none}
+.opt.ok .k{background:#bbf7d0;color:#166534}.opt.bad .k{background:#fecaca;color:#991b1b}
+.fb{position:fixed;left:0;right:0;bottom:0;max-width:480px;margin:0 auto;padding:14px 16px calc(14px + env(safe-area-inset-bottom));border-radius:22px 22px 0 0;transform:translateY(110%);transition:transform .22s ease;z-index:20;box-shadow:0 -8px 24px rgba(40,20,80,.16)}
+.fb.show{transform:none}
+.fb.ok{background:#e9fbef;border-top:3px solid var(--ok)}
+.fb.bad{background:#fff1f1;border-top:3px solid var(--bad)}
+.fb b{display:block;font-size:16px;margin-bottom:2px}
+.fb.ok b{color:#15803d}.fb.bad b{color:#b91c1c}
+.fb .exp{font-size:14px;color:#3f3a55}
+.fb .btn{margin-top:12px;padding:13px;font-size:16px}
+.fb.ok .btn{background:var(--ok);box-shadow:0 5px 0 #15803d}
+.fb.bad .btn{background:var(--bad);box-shadow:0 5px 0 #991b1b}
+
+/* ---------- teach cards ---------- */
+.teachcard{background:#fff;border-radius:18px;padding:14px;box-shadow:var(--shadow);display:flex;align-items:center;gap:12px;margin-bottom:10px}
+.teachcard .em{font-size:26px;width:46px;text-align:center;flex:none}
+.teachcard .mid{flex:1;min-width:0}
+.teachcard .mid .w{font-size:19px;font-weight:900}
+.teachcard .mid .p{font-size:13px;color:var(--brand);font-weight:700}
+.teachcard .mid .a{font-size:13.5px;color:var(--muted)}
+.teachcard .sp{font-size:20px;color:var(--brand);padding:8px}
+.rule{background:linear-gradient(160deg,#6d28d9,#9333ea);color:#fff;border-radius:18px;padding:16px;margin-bottom:12px;box-shadow:var(--shadow)}
+.rule h4{margin:0 0 8px;font-size:16px}
+.rule p{margin:4px 0;font-size:14px;opacity:.95}
+.rule .de{color:#fde68a}
+
+/* ---------- result ---------- */
+.result{text-align:center;padding:26px 18px}
+.result .big{font-size:54px;line-height:1}
+.result h2{margin:8px 0 2px;font-size:22px;font-weight:900}
+.result p{margin:2px 0;color:var(--muted);font-size:14px}
+.stats3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin:18px 0 6px}
+.stat{background:#fff;border-radius:16px;padding:12px 8px;box-shadow:var(--shadow)}
+.stat b{display:block;font-size:19px;font-weight:900}
+.stat span{font-size:11.5px;color:var(--muted)}
+.wronglist{text-align:right;background:#fff;border-radius:16px;padding:12px 14px;box-shadow:var(--shadow);margin-top:12px}
+.wronglist div{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px dashed var(--line);font-size:14px}
+.wronglist div:last-child{border:0}
+.wronglist .m{color:var(--muted);font-size:13px}
+
+/* ---------- plan tab ---------- */
+.daycard{background:#fff;border-radius:18px;padding:14px;box-shadow:var(--shadow);margin-bottom:12px;border-right:5px solid var(--line)}
+.daycard.now{border-right-color:var(--brand);background:linear-gradient(180deg,#fff,#faf6ff)}
+.daycard h4{margin:0 0 2px;font-size:15px;font-weight:900;display:flex;justify-content:space-between;align-items:center}
+.daycard .tag{font-size:11px;background:#f3ecff;color:var(--brand);padding:3px 8px;border-radius:8px;font-weight:800}
+.daycard .row{display:flex;gap:8px;font-size:12.5px;color:var(--muted);margin-top:8px;line-height:1.45}
+.daycard .row b{color:var(--ink);font-weight:700}
+.mini{display:inline-block;background:#f3ecff;color:var(--brand);font-size:11px;font-weight:800;border-radius:7px;padding:2px 7px;margin-left:4px;white-space:nowrap;flex:none}
+
+/* ---------- stats tab ---------- */
+.mrow{display:flex;justify-content:space-between;align-items:center;padding:11px 0;border-bottom:1px dashed var(--line);font-size:14px}
+.mrow:last-child{border:0}
+.mrow b{font-weight:900}
+.mrow .de{color:var(--brand)}
+.hint{font-size:12.5px;color:var(--muted);margin:8px 4px 0;line-height:1.6}
+
+/* ---------- bottom nav ---------- */
+.nav{position:fixed;bottom:0;left:0;right:0;max-width:480px;margin:0 auto;background:#fff;border-top:1px solid var(--line);display:flex;padding:8px 6px calc(8px + env(safe-area-inset-bottom));z-index:15}
+.nav button{flex:1;display:grid;place-items:center;gap:2px;font-size:11px;color:var(--muted);font-weight:700;padding:4px 0}
+.nav button .i{font-size:20px;line-height:1}
+.nav button.on{color:var(--brand)}
+.hide{display:none!important}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+/* =========================================================
+   Deutsch Kids — نسخة أولى (الدرس الأول فقط محتوى كامل)
+   ========================================================= */
+const VERSION = 'v1 · 22 Dec 2026';
+
+/* ---------- المحتوى ---------- */
+const GREET = [
+  {id:'g1', de:'Hallo',            ar:'أهلاً / مرحبًا',        pr:'هالو',        em:'👋'},
+  {id:'g2', de:'Guten Morgen',     ar:'صباح الخير',            pr:'جوتن مورجن',  em:'🌅'},
+  {id:'g3', de:'Guten Tag',        ar:'نهارك سعيد',            pr:'جوتن تاج',    em:'☀️'},
+  {id:'g4', de:'Guten Abend',      ar:'مساء الخير',            pr:'جوتن آبند',   em:'🌆'},
+  {id:'g5', de:'Gute Nacht',       ar:'تصبح على خير',          pr:'جوته ناخت',   em:'🌙'},
+  {id:'g6', de:'Tschüss',          ar:'سلام (وداع)',           pr:'تشوس',        em:'🖐️'},
+  {id:'g7', de:'Auf Wiedersehen',  ar:'إلى اللقاء',            pr:'أوف فيدرزيهن',em:'🤝'},
+  {id:'g8', de:'Danke',            ar:'شكرًا',                 pr:'دانكه',       em:'🙏'},
+  {id:'g9', de:'Bitte',            ar:'من فضلك / العفو',       pr:'بيته',        em:'😊'},
+  {id:'g10',de:'Wie heißt du?',    ar:'اسمك إيه؟',             pr:'في هايست دو', em:'❓'},
+  {id:'g11',de:'Ich heiße …',      ar:'اسمي …',                pr:'إش هايسه',    em:'🙋'}
+];
+const NUMS = [
+  {id:'n0', de:'null',  ar:'صفر',   pr:'نول',   num:0},
+  {id:'n1', de:'eins',  ar:'واحد',  pr:'آينس',  num:1},
+  {id:'n2', de:'zwei',  ar:'اتنين', pr:'تسفاي', num:2},
+  {id:'n3', de:'drei',  ar:'تلاتة', pr:'دراي',  num:3},
+  {id:'n4', de:'vier',  ar:'أربعة', pr:'فير',   num:4},
+  {id:'n5', de:'fünf',  ar:'خمسة',  pr:'فونف',  num:5},
+  {id:'n6', de:'sechs', ar:'ستة',   pr:'زيكس',  num:6},
+  {id:'n7', de:'sieben',ar:'سبعة',  pr:'زيبن',  num:7},
+  {id:'n8', de:'acht',  ar:'تمانية',pr:'آخت',   num:8},
+  {id:'n9', de:'neun',  ar:'تسعة',  pr:'نوين',  num:9},
+  {id:'n10',de:'zehn',  ar:'عشرة',  pr:'تسين',  num:10}
+];
+const NOUNS = [
+  {id:'d1', art:'der', noun:'Ball',   ar:'الكورة',     pr:'دير بال',   em:'⚽'},
+  {id:'d2', art:'die', noun:'Schule', ar:'المدرسة',    pr:'دي شوله',   em:'🏫'},
+  {id:'d3', art:'das', noun:'Buch',   ar:'الكتاب',     pr:'داس بوخ',   em:'📕'},
+  {id:'d4', art:'der', noun:'Tisch',  ar:'الترابيزة',  pr:'دير تيش',   em:'🪑'},
+  {id:'d5', art:'die', noun:'Tür',    ar:'الباب',      pr:'دي تور',    em:'🚪'},
+  {id:'d6', art:'das', noun:'Haus',   ar:'البيت',      pr:'داس هاوس',  em:'🏠'},
+  {id:'d7', art:'der', noun:'Apfel',  ar:'التفاحة',    pr:'دير أبفل',  em:'🍎'},
+  {id:'d8', art:'die', noun:'Katze',  ar:'القطة',      pr:'دي كاتسه',  em:'🐱'},
+  {id:'d9', art:'das', noun:'Auto',   ar:'العربية',    pr:'داس أوتو',  em:'🚗'}
+];
+const ALL_WORDS = {};
+[...GREET, ...NUMS, ...NOUNS].forEach(w=>{ ALL_WORDS[w.id]=w; });
+NOUNS.forEach(n=>{ n.de = n.art + ' ' + n.noun; });
+
+/* ---------- أسئلة الدرس الأول (مكتوبة بخط اليد للجودة) ---------- */
+const Q1 = [
+  {t:'de2ar', q:'Hallo يعني إيه؟', o:['أهلاً / مرحبًا','شكرًا','إلى اللقاء','مساء الخير'], a:0, w:'g1'},
+  {t:'ar2de', q:'«صباح الخير» بالألماني؟', o:['Guten Morgen','Guten Abend','Gute Nacht','Tschüss'], a:0, w:'g2'},
+  {t:'de2ar', q:'Guten Abend يعني إيه؟', o:['مساء الخير','صباح الخير','تصبح على خير','من فضلك'], a:0, w:'g4'},
+  {t:'de2ar', q:'Tschüss معناها إيه؟', o:['سلام (وداع)','أهلاً','شكرًا','العفو'], a:0, w:'g6'},
+  {t:'ar2de', q:'«شكرًا» بالألماني؟', o:['Danke','Bitte','Hallo','Tschüss'], a:0, w:'g8'},
+  {t:'de2ar', q:'Auf Wiedersehen معناها إيه؟', o:['إلى اللقاء','أهلاً وسهلاً','نهارك سعيد','تصبح على خير'], a:0, w:'g7'},
+  {t:'listen', q:'اسمع واختار اللي سمعته', say:'Guten Morgen', o:['Guten Morgen','Guten Abend','Gute Nacht','Auf Wiedersehen'], a:0, w:'g2'},
+  {t:'de2ar', q:'Wie heißt du? معناها إيه؟', o:['اسمك إيه؟','عندك كام سنة؟','إزيك؟','إنت منين؟'], a:0, w:'g10'},
+
+  {t:'de2ar', q:'drei يعني رقم كام؟', o:['3','2','4','5'], a:0, w:'n3'},
+  {t:'ar2de', q:'«سبعة» بالألماني؟', o:['sieben','sechs','acht','neun'], a:0, w:'n7'},
+  {t:'de2ar', q:'fünf يعني رقم كام؟', o:['5','4','6','9'], a:0, w:'n5'},
+  {t:'listen', q:'اسمع الرقم واختاره', say:'sieben', o:['sieben','sechs','neun','zehn'], a:0, w:'n7'},
+  {t:'de2ar', q:'zehn يعني رقم كام؟', o:['10','8','9','7'], a:0, w:'n10'},
+  {t:'ar2de', q:'«اتنين» بالألماني؟', o:['zwei','drei','vier','eins'], a:0, w:'n2'},
+  {t:'de2ar', q:'null يعني رقم كام؟', o:['0','1','2','10'], a:0, w:'n0'},
+  {t:'de2ar', q:'Wie alt bist du? معناها إيه؟', o:['عندك كام سنة؟','اسمك إيه؟','إزيك؟','ساكن فين؟'], a:0, w:'g11'},
+
+  {t:'art', q:'اختار الأداة الصح', word:'Buch', ar:'الكتاب', em:'📕', o:['das','der','die'], a:0, w:'d3'},
+  {t:'art', q:'اختار الأداة الصح', word:'Schule', ar:'المدرسة', em:'🏫', o:['die','der','das'], a:0, w:'d2'},
+  {t:'art', q:'اختار الأداة الصح', word:'Ball', ar:'الكورة', em:'⚽', o:['der','die','das'], a:0, w:'d1'},
+  {t:'de2ar', q:'der معناها إيه؟', o:['أداة للمذكر','أداة للمؤنث','أداة للمحايد','أداة للجمع'], a:0, w:'d1'},
+  {t:'art', q:'اختار الأداة الصح', word:'Katze', ar:'القطة', em:'🐱', o:['die','der','das'], a:0, w:'d8'},
+  {t:'art', q:'اختار الأداة الصح', word:'Haus', ar:'البيت', em:'🏠', o:['das','der','die'], a:0, w:'d6'},
+  {t:'ar2de', q:'«التفاحة» بالألماني؟', o:['der Apfel','die Apfel','das Apfel','den Apfel'], a:0, w:'d7'},
+  {t:'listen', q:'اسمع واختار', say:'das Auto', o:['das Auto','der Auto','die Auto','das Haus'], a:0, w:'d9'}
+];
+/* خلط الاختيارات عشان الإجابة الصح ما تكونش دايمًا الأول */
+Q1.forEach(q=>{
+  const correct = q.o[q.a];
+  for(let i=q.o.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [q.o[i],q.o[j]]=[q.o[j],q.o[i]]; }
+  q.a = q.o.indexOf(correct);
+});
+
+const LESSON1_STEPS = [
+  {kind:'teach', stage:1, title:'التحيات · Begrüßungen', items:GREET.slice(0,5), note:'دوس على 🔊 عشان تسمع النطق، واقرأ المكتوب بالعربي تحته.'},
+  {kind:'qs', stage:1, qs:Q1.slice(0,4)},
+  {kind:'teach', stage:1, title:'التحيات · الجزء التاني', items:GREET.slice(5), note:'Tschüss للصحاب · Auf Wiedersehen للكلام الرسمي.'},
+  {kind:'qs', stage:1, qs:Q1.slice(4,8)},
+  {kind:'teach', stage:2, title:'الأرقام 0–10 · Zahlen', items:NUMS, note:'الأرقام دي هتستخدمها كل يوم، خد وقتك.'},
+  {kind:'qs', stage:2, qs:Q1.slice(8,16)},
+  {kind:'rule', stage:3},
+  {kind:'teach', stage:3, title:'أسماء بأدواتها · Artikel', items:NOUNS, note:'الأداة جزء من الكلمة — احفظها معاها.'},
+  {kind:'qs', stage:3, qs:Q1.slice(16)}
+];
+
+/* ---------- خطة الأسبوع الأول ---------- */
+const WEEK = [
+  {d:1, title:'التحيات + الأرقام 0–10 + der/die/das',
+   learn:'Hallo, Guten Morgen/Tag/Abend, Gute Nacht, Tschüss, Auf Wiedersehen, Danke, Bitte + Wie heißt du?',
+   practice:'الأرقام من صفر لعشرة (مكتوبة ومسموعة)',
+   review:'der / die / das مع 9 أسماء + معنى السؤال Wie alt bist du?',
+   goal:'11 كلمة تحية + 11 رقم + 9 أسماء بأدواتها'},
+  {d:2, title:'الأرقام 11–20 + العمر',
+   learn:'elf, zwölf, dreizehn … zwanzig + Ich bin 13 Jahre alt.',
+   practice:'اختيار من متعدد + سماع أرقام',
+   review:'مراجعة تحيات وأرقام اليوم الأول',
+   goal:'أرقام 11–20 + تعرف تقول عندك كام سنة'},
+  {d:3, title:'العائلة + mein / meine',
+   learn:'die Mutter, der Vater, der Bruder, die Schwester, die Oma, der Opa',
+   practice:'جمل: Das ist mein Bruder. / Das ist meine Schwester.',
+   review:'مراجعة der / die / das',
+   goal:'6 كلمات عيلة + جملة Das ist mein / meine'},
+  {d:4, title:'أيام الأسبوع',
+   learn:'Montag, Dienstag, Mittwoch, Donnerstag, Freitag, Samstag, Sonntag + Heute ist …',
+   practice:'ترتيب الأيام وأسئلة عليها',
+   review:'مراجعة العائلة والأدوات',
+   goal:'7 أيام الأسبوع + تقول النهاردة إيه'},
+  {d:5, title:'الألوان والوصف',
+   learn:'rot, blau, grün, gelb, schwarz, weiß, braun',
+   practice:'جمل وصف: Das Auto ist rot.',
+   review:'مراجعة الأرقام وأيام الأسبوع',
+   goal:'7 ألوان + جملة وصف قصيرة'},
+  {d:6, title:'الأكل والشرب + Ich mag',
+   learn:'das Wasser, das Brot, der Käse, die Milch, der Saft, das Ei',
+   practice:'جمل: Ich mag Milch. / Ich mag keinen Käse.',
+   review:'مراجعة مختلطة',
+   goal:'6 كلمات أكل وشرب + جملة Ich mag'},
+  {d:7, title:'مراجعة الأسبوع + امتحان صغير',
+   learn:'مراجعة كل كلمات الأسبوع',
+   practice:'امتحان 20 سؤال على كل حاجة',
+   review:'تصحيح الأخطاء + شهادة إنجاز + خطة الأسبوع التاني',
+   goal:'تعدّي امتحان 20 سؤال على كل كلمات الأسبوع'}
+];
+
+const LESSONS = [
+  {n:1, title:'أهلاً! · التحيات والأرقام', sub:'Hallo! · 0–10 · der/die/das', open:true},
+  {n:2, title:'أرقام 11–20 والعمر', sub:'elf … zwanzig · Wie alt bist du?', open:false},
+  {n:3, title:'العائلة', sub:'die Familie · mein / meine', open:false},
+  {n:4, title:'أيام الأسبوع', sub:'die Wochentage', open:false},
+  {n:5, title:'الألوان', sub:'die Farben', open:false},
+  {n:6, title:'الأكل والشرب', sub:'Essen und Trinken · Ich mag', open:false},
+  {n:7, title:'مراجعة وامتحان', sub:'Wiederholung · Prüfung', open:false}
+];
+/* ---------- الحالة والتخزين ---------- */
+const KEY='deutschkids_v1';
+const $=(s,r=document)=>r.querySelector(s);
+const $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const COLORS=['#6d28d9','#0ea5e9','#f59e0b','#ec4899','#16a34a','#ef4444'];
+
+let DB = loadDB();
+function loadDB(){
+  try{ const r=localStorage.getItem(KEY); if(r) return JSON.parse(r); }catch(e){}
+  return {students:[], current:null};
+}
+function save(){ try{ localStorage.setItem(KEY,JSON.stringify(DB)); }catch(e){} }
+function me(){ return DB.students.find(s=>s.id===DB.current)||null; }
+function todayKey(){
+  const d=new Date();
+  return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+}
+function addStudent(name,grade,color){
+  const s={id:'s'+Date.now(), name, grade, color, xp:0, streak:0, lastDay:null, days:{}, srs:{}, ans:0, ok:0, created:todayKey()};
+  DB.students.push(s); DB.current=s.id; save(); return s;
+}
+function todayData(s){
+  const k=todayKey();
+  if(!s.days[k]) s.days[k]={blocks:{}, minutes:0, done:false};
+  return s.days[k];
+}
+function esc(t){ return String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
+
+/* ---------- النطق ---------- */
+let deVoice=null;
+function pickVoice(){
+  try{
+    const vs=speechSynthesis.getVoices()||[];
+    deVoice=vs.find(v=>/de[-_]DE/i.test(v.lang))||vs.find(v=>/^de/i.test(v.lang))||null;
+  }catch(e){}
+}
+if('speechSynthesis' in window){ pickVoice(); speechSynthesis.onvoiceschanged=pickVoice; }
+function speak(text){
+  try{
+    if(!('speechSynthesis' in window)) return;
+    speechSynthesis.cancel();
+    const u=new SpeechSynthesisUtterance(text);
+    u.lang='de-DE'; u.rate=.85;
+    if(deVoice) u.voice=deVoice;
+    speechSynthesis.speak(u);
+  }catch(e){}
+}
+
+/* ---------- التنقل ---------- */
+let VIEW='welcome';
+function show(v){ VIEW=v; render(); window.scrollTo(0,0); }
+
+/* ---------- شاشة الطلاب ---------- */
+let pickColor=COLORS[0];
+function renderWelcome(){
+  const cards=DB.students.map(s=>`
+    <button class="stu" onclick="chooseStudent('${s.id}')">
+      <div class="av" style="background:${s.color}">${esc(s.name.trim()[0]||'؟')}</div>
+      <div class="nm">${esc(s.name)}</div>
+      <div class="gd">${esc(s.grade)} · ${s.xp} XP</div>
+    </button>`).join('');
+  return `
+  <div class="hero">
+    <div class="flag">🇩🇪</div>
+    <h1>Deutsch Kids</h1>
+    <p>ألماني للولاد · 30 دقيقة في اليوم · من الصفر</p>
+  </div>
+  <div class="wrap">
+    <div class="section-title">مين اللي هيلعب النهاردة؟</div>
+    <div class="students">
+      ${cards}
+      <button class="stu add" onclick="show('newstudent')"><span><span class="plus">＋</span>طالب جديد</span></button>
+    </div>
+    <p class="hint">كل طالب ليه تقدمه لوحده على نفس الموبايل: النقاط، الأيام المتتالية، والكلمات اللي حفظها.</p>
+    <p class="hint" style="text-align:center;margin-top:22px;opacity:.6">${VERSION}</p>
+  </div>`;
+}
+function chooseStudent(id){ DB.current=id; save(); show('home'); }
+
+function renderNewStudent(){
+  return `
+  <div class="hero" style="padding:22px 20px 16px">
+    <h1 style="font-size:21px">طالب جديد</h1>
+    <p>الاسم والصف بس، والباقي التطبيق هيظبطه</p>
+  </div>
+  <div class="wrap">
+    <label class="f">اسم الطالب</label>
+    <input class="t" id="nm" placeholder="مثال: مريم" autocomplete="off">
+    <label class="f">الصف</label>
+    <select class="t" id="gd">
+      <option>ابتدائي 1</option><option>ابتدائي 2</option><option>ابتدائي 3</option>
+      <option>ابتدائي 4</option><option>ابتدائي 5</option><option>ابتدائي 6</option>
+      <option selected>إعدادي 1</option><option>إعدادي 2</option><option>إعدادي 3</option>
+      <option>ثانوي 1</option><option>ثانوي 2</option><option>ثانوي 3</option>
+    </select>
+    <label class="f">لون الطالب</label>
+    <div class="colors" id="colors">
+      ${COLORS.map((c,i)=>`<button class="${i===0?'sel':''}" style="background:${c}" onclick="setColor(${i})"></button>`).join('')}
+    </div>
+    <button class="btn" onclick="createStudent()">يلا نبدأ 🚀</button>
+    <button class="btn ghost" onclick="show('welcome')">رجوع</button>
+  </div>`;
+}
+function setColor(i){ pickColor=COLORS[i]; $$('#colors button').forEach((b,j)=>b.classList.toggle('sel',i===j)); }
+function createStudent(){
+  const nm=($('#nm').value||'').trim();
+  if(nm.length<2){ $('#nm').focus(); $('#nm').style.borderColor='#dc2626'; return; }
+  addStudent(nm, $('#gd').value, pickColor);
+  pickColor=COLORS[0];
+  show('home');
+}
+
+/* ---------- الرئيسية ---------- */
+function minutesToday(s){ const d=todayData(s); return Math.round(d.minutes||0); }
+function ringSVG(pct){
+  const r=30, c=2*Math.PI*r, off=c*(1-Math.min(1,pct));
+  return `<svg width="74" height="74" viewBox="0 0 74 74">
+    <circle cx="37" cy="37" r="${r}" fill="none" stroke="#eee8fb" stroke-width="9"/>
+    <circle cx="37" cy="37" r="${r}" fill="none" stroke="#6d28d9" stroke-width="9" stroke-linecap="round"
+      stroke-dasharray="${c}" stroke-dashoffset="${off}"/>
+  </svg>`;
+}
+function renderHome(){
+  const s=me(); if(!s) return renderWelcome();
+  const d=todayData(s);
+  const mins=minutesToday(s);
+  const pct=Math.min(1,mins/30);
+  const b1=!!d.blocks.b1, b2=!!d.blocks.b2, b3=!!d.blocks.b3;
+  const allDone=b1&&b2&&b3;
+  const stageNow = !b1?'b1':(!b2?'b2':(!b3?'b3':'done'));
+  const btnLabel = stageNow==='done' ? 'مراجعة زيادة 5 دقايق 🔁' : (mins===0?'ابدأ حصة النهاردة':'كمّل الحصة');
+  const goLabel = b1?'كمّل':'ابدأ';
+  const lessons=LESSONS.map((l,i)=>{
+    const lock=!l.open;
+    const now=(i===0 && !allDone);
+    const action = lock
+      ? '<span class="go" style="background:#c9b8f5">قريبًا</span>'
+      : '<span class="go" onclick="startBlock()">'+goLabel+'</span>';
+    return `<div class="lesson ${lock?'lock':''} ${now?'now':''}">
+      <div class="ic">${lock?'🔒':'📘'}</div>
+      <div class="tx"><b>الدرس ${l.n}: ${esc(l.title)}</b><span>${esc(l.sub)}</span></div>
+      ${action}
+    </div>`;
+  }).join('');
+  return `
+  <div class="top">
+    <button class="av" style="background:${s.color}" onclick="show('welcome')">${esc(s.name.trim()[0]||'؟')}</button>
+    <div class="who"><b>${esc(s.name)}</b><span>${esc(s.grade)} · ${mins} من 30 دقيقة النهاردة</span></div>
+    <div class="pill xp">⭐ ${s.xp}</div>
+    <div class="pill st">🔥 ${s.streak}</div>
+  </div>
+
+  <div class="card">
+    <h3>خطة النهاردة · اليوم ${dayNumber(s)} من 7</h3>
+    <div class="goalring">
+      <div class="ring">${ringSVG(pct)}<div class="txt">${mins}<br><span style="font-size:9px;color:#6b6489">دقيقة</span></div></div>
+      <div style="flex:1">
+        <div class="block ${b1?'done':''}"><div class="num">${b1?'✓':'1'}</div><div class="tx">10 دقايق كلمات جديدة<small>التحيات · Begrüßungen</small></div><div class="tick">${b1?'✅':''}</div></div>
+        <div class="block ${b2?'done':''}"><div class="num">${b2?'✓':'2'}</div><div class="tx">10 دقايق تدريب<small>الأرقام 0–10 + نطق</small></div><div class="tick">${b2?'✅':''}</div></div>
+        <div class="block ${b3?'done':''}"><div class="num">${b3?'✓':'3'}</div><div class="tx">10 دقايق مراجعة<small>der / die / das</small></div><div class="tick">${b3?'✅':''}</div></div>
+      </div>
+    </div>
+    <button class="btn ${allDone?'ghost':''}" onclick="${allDone?'startBlock(\'rev\')':'startBlock()'}">${btnLabel}</button>
+  </div>
+
+  <div class="wrap" style="padding-top:0">
+    <div class="section-title">مسار الأسبوع الأول</div>
+    ${lessons}
+  </div>`;
+}
+function dayNumber(s){
+  const k=todayKey();
+  const days=Object.keys(s.days).filter(d=>s.days[d].done).length;
+  const done=days||1;
+  return Math.min(7, Math.max(1, done));
+}
+/* ---------- محرّك الحصة ---------- */
+const BLOCKS={
+  b1:{label:'كلمات جديدة',steps:[0,1,2,3]},
+  b2:{label:'تدريب',steps:[4,5]},
+  b3:{label:'مراجعة',steps:[6,7,8]}
+};
+let S=null;
+function currentBlock(s){
+  const d=todayData(s);
+  if(!d.blocks.b1) return 'b1';
+  if(!d.blocks.b2) return 'b2';
+  if(!d.blocks.b3) return 'b3';
+  return 'b1';
+}
+function startBlock(kind){
+  const s=me(); if(!s) return;
+  const b=kind==='rev'?'rev':currentBlock(s);
+  let steps;
+  if(b==='rev'){
+    const pool=[...Q1].sort(()=>Math.random()-.5).slice(0,8);
+    steps=[{kind:'qs', stage:0, qs:pool}];
+  } else {
+    steps=BLOCKS[b].steps.map(i=>LESSON1_STEPS[i]);
+  }
+  S={block:b, steps, idx:0, ok:0, bad:0, xp:0, combo:0, wrong:[], sel:null, answered:false, t0:Date.now(), minsSaved:false};
+  show('session');
+}
+function elapsedMin(){ return S? Math.max(0,(Date.now()-S.t0)/60000) : 0; }
+function saveTime(){
+  const s=me(); if(!s||!S||S.minsSaved) return;
+  const d=todayData(s);
+  d.minutes=Math.min(90,(d.minutes||0)+elapsedMin());
+  S.minsSaved=true; save();
+}
+function exitSession(){ saveTime(); S=null; show('home'); }
+
+function step(){ return S? S.steps[S.idx] : null; }
+function totalQ(){ return S? S.steps.reduce((n,st)=>n+(st.kind==='qs'?st.qs.length:1),0) : 0; }
+function doneCount(){
+  if(!S) return 0;
+  let n=0;
+  for(let i=0;i<S.idx;i++){ const st=S.steps[i]; n += st.kind==='qs'? st.qs.length : 1; }
+  return n;
+}
+let qSub=0; /* رقم السؤال جوه خطوة الأسئلة */
+
+function renderSession(){
+  const s=me(); const st=step();
+  if(!st) return '<div class="wrap">خلصت</div>';
+  const pct=(doneCount()+qSub)/Math.max(1,totalQ());
+  const head=`
+  <div class="shead">
+    <button class="x" onclick="exitSession()">✕</button>
+    <div class="bar"><i style="width:${Math.round(pct*100)}%"></i></div>
+    <div class="timer" id="tclock">0:00</div>
+  </div>`;
+
+  if(st.kind==='teach'){
+    return head+`<div class="qwrap">
+      <p class="qtitle">${esc(st.title)}</p>
+      <p class="hint" style="margin:0 0 12px">${esc(st.note||'')}</p>
+      ${st.items.map(w=>`
+        <div class="teachcard">
+          <div class="em">${w.em||'🔊'}</div>
+          <div class="mid">
+            <div class="w"><span class="de">${esc(w.de)}</span></div>
+            <div class="p">${esc(w.pr||'')}</div>
+            <div class="a">${esc(w.ar)}${w.num!==undefined?' · '+w.num:''}</div>
+          </div>
+          <button class="sp" onclick="speak('${esc(w.de).replace(/'/g,'')}')">🔊</button>
+        </div>`).join('')}
+      <button class="btn" onclick="nextStep()">يلا نجرّب 👉</button>
+    </div>`;
+  }
+  if(st.kind==='rule'){
+    return head+`<div class="qwrap">
+      <p class="qtitle">قاعدة مهمة · Artikel</p>
+      <div class="rule">
+        <h4>كل اسم ألماني معاه أداة</h4>
+        <p><span class="de">der</span> = للمذكر · <span class="de">der Ball</span></p>
+        <p><span class="de">die</span> = للمؤنث · <span class="de">die Schule</span></p>
+        <p><span class="de">das</span> = للمحايد · <span class="de">das Buch</span></p>
+        <p style="margin-top:8px;font-size:13px;opacity:.9">مفيش قاعدة ثابتة تعرف منها الأداة — بتتحفظ مع الكلمة نفسها. عشان كده بنكتبها معاها كل مرة.</p>
+      </div>
+      <button class="btn" onclick="nextStep()">فهمت، كمّل 👉</button>
+    </div>`;
+  }
+  /* أسئلة */
+  const q=st.qs[qSub];
+  if(!q) return head+'<div class="wrap">…</div>';
+  const word=ALL_WORDS[q.w]||{};
+  let prompt='', extra='';
+  if(q.t==='de2ar'){ prompt=q.q; }
+  else if(q.t==='ar2de'){ prompt=q.q; }
+  else if(q.t==='listen'){
+    prompt='اسمع واختار';
+    extra=`<div style="text-align:center"><button class="speak" onclick="speak('${esc(q.say)}')">🔊 اسمع تاني</button></div>`;
+  } else if(q.t==='art'){
+    prompt='اختار الأداة الصح';
+    extra=`<div class="qbig">${q.em||''} <span class="de">${esc(q.word)}</span></div><div class="qpr">${esc(q.ar)}</div>`;
+  }
+  const opts=q.o.map((o,i)=>{
+    let cls='opt';
+    if(S.answered){
+      if(i===q.a) cls+=' ok';
+      else if(i===S.sel) cls+=' bad';
+    } else if(i===S.sel) cls+=' sel';
+    return `<button class="${cls}" onclick="pick(${i})"><span class="k">${i+1}</span><span style="flex:1">${q.t==='ar2de'||q.t==='listen'||q.t==='art'?'<span class="de">'+esc(o)+'</span>':esc(o)}</span></button>`;
+  }).join('');
+  return head+`<div class="qwrap">
+    <p class="qtitle">${esc(prompt)}</p>
+    ${extra}
+    <div class="opts">${opts}</div>
+    <div style="height:120px"></div>
+  </div>`;
+}
+
+function pick(i){
+  if(!S||S.answered) return;
+  const st=step(); const q=st.qs[qSub];
+  S.sel=i; S.answered=true;
+  const s=me();
+  const right=(i===q.a);
+  s.ans=(s.ans||0)+1;
+  if(right){
+    s.ok=(s.ok||0)+1; S.ok++; S.combo++;
+    const gain=10+(S.combo>0&&S.combo%3===0?5:0);
+    S.xp+=gain; s.xp+=gain;
+    srsHit(q.w,true);
+  } else {
+    S.bad++; S.combo=0; S.wrong.push(q.w); srsHit(q.w,false);
+  }
+  save();
+  render();
+  const w=ALL_WORDS[q.w]||{};
+  const fb=$('#fb');
+  if(fb){
+    fb.className='fb show '+(right?'ok':'bad');
+    fb.innerHTML = right
+      ? `<b>صح! +${10+(S.combo>0&&S.combo%3===0?5:0)} XP</b><div class="exp"><span class="de">${esc(w.de||'')}</span> — ${esc(w.ar||'')} <span style="color:#6b6489">(${esc(w.pr||'')})</span></div><button class="btn" onclick="afterAnswer()">كمّل</button>`
+      : `<b>مش صح</b><div class="exp">الصح: <span class="de">${esc(q.o[q.a])}</span>${w.de?'<br>'+esc(w.de)+' — '+esc(w.ar):''}</div><button class="btn" onclick="afterAnswer()">فهمت</button>`;
+    if(w.de) speak(w.de);
+  }
+}
+function afterAnswer(){
+  const fb=$('#fb'); if(fb) fb.className='fb';
+  S.answered=false; S.sel=null;
+  const st=step();
+  if(st.kind==='qs' && qSub < st.qs.length-1){ qSub++; render(); }
+  else { nextStep(); }
+}
+function nextStep(){
+  const st=step();
+  if(st && st.kind==='qs') qSub=0;
+  S.idx++;
+  if(S.idx>=S.steps.length){ finishBlock(); return; }
+  render();
+}
+function srsHit(id,ok){
+  const s=me(); if(!s||!id) return;
+  const it=s.srs[id]||{box:0,due:todayKey()};
+  if(ok){ it.box=Math.min(5,(it.box||0)+1); }
+  else { it.box=0; }
+  const gap=[0,1,2,4,7,15][it.box]||1;
+  const d=new Date(); d.setDate(d.getDate()+gap);
+  it.due=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+  s.srs[id]=it; save();
+}
+function finishBlock(){
+  const s=me(); const d=todayData(s);
+  const isRev=(S.block==='rev');
+  if(!isRev) d.blocks[S.block]=true;
+  saveTime();
+  const all=d.blocks.b1&&d.blocks.b2&&d.blocks.b3;
+  if(all && !d.done && !isRev){
+    d.done=true;
+    const t=todayKey();
+    if(s.lastDay!==t){
+      const y=new Date(); y.setDate(y.getDate()-1);
+      const yk=y.getFullYear()+'-'+String(y.getMonth()+1).padStart(2,'0')+'-'+String(y.getDate()).padStart(2,'0');
+      s.streak=(s.lastDay===yk)?(s.streak||0)+1:1;
+      s.lastDay=t;
+    }
+    d.doneAt=Date.now();
+  }
+  save();
+  S.result={ok:S.ok,bad:S.bad,xp:S.xp,wrong:[...new Set(S.wrong)],mins:Math.max(1,Math.round(elapsedMin())),block:S.block,all,rev:isRev,dayMins:Math.round(d.minutes||0)};
+  S.minsSaved=true;
+  show('result');
+}
+
+/* ---------- نتيجة الحصة ---------- */
+function renderResult(){
+  const s=me(); const r=(S&&S.result)||{ok:0,bad:0,xp:0,wrong:[],mins:0,all:false};
+  const total=r.ok+r.bad; const acc=total?Math.round(r.ok/total*100):0;
+  const left = r.all ? Math.max(0,30-(r.dayMins||0)) : 0;
+  return `
+  <div class="result">
+    <div class="big">${r.rev?'🔁':(r.all?'🏆':(acc>=80?'🎉':'💪'))}</div>
+    <h2>${r.rev?'مراجعة خلصت':(r.all?'خطة النهاردة خلصت':'بلوك خلص!')}</h2>
+    <p>${r.rev?`${r.dayMins} دقيقة ألماني النهاردة`:(r.all?`${r.dayMins} دقيقة ألماني النهاردة${left>5?' · فاضل '+left+' دقيقة على الـ30':''}`:'فاضل '+(r.block==='b1'?2:(r.block==='b2'?1:0))+' بلوك على خطة النهاردة')}</p>
+    <div class="stats3">
+      <div class="stat"><b>${r.ok}</b><span>صح</span></div>
+      <div class="stat"><b>${acc}%</b><span>الدقة</span></div>
+      <div class="stat"><b>+${r.xp}</b><span>XP</span></div>
+    </div>
+    <div class="stats3" style="margin-top:0">
+      <div class="stat"><b>${Math.max(1,Math.round(r.mins))}</b><span>دقيقة</span></div>
+      <div class="stat"><b>${s.xp}</b><span>إجمالي XP</span></div>
+      <div class="stat"><b>🔥 ${s.streak}</b><span>أيام متتالية</span></div>
+    </div>
+    ${r.wrong.length?`<div class="wronglist">
+      <div style="border:0;padding:0 0 6px"><b style="font-size:14px">كلمات تراجعها</b></div>
+      ${r.wrong.map(id=>{const w=ALL_WORDS[id]||{};return `<div><span class="de">${esc(w.de||id)}</span><span class="m">${esc(w.ar||'')} · ${esc(w.pr||'')}</span></div>`;}).join('')}
+    </div>`:''}
+    ${r.all && left>5 ? '<button class="btn gold" onclick="startBlock(\'rev\')">مراجعة زيادة 5 دقايق 🔁</button>' : ''}
+    <button class="btn ${r.all?'ghost':'gold'}" onclick="afterResult()">${r.all?'ارجع للبيت':'كمّل البلوك الجاي'}</button>
+    ${r.all && left<=5?'<button class="btn ghost" onclick="show(\'plan\')">شوف خطة بكرة</button>':''}
+  </div>`;
+}
+function afterResult(){
+  const r=(S&&S.result)||{};
+  S=null;
+  if(r.all || r.rev) show('home'); else { startBlock(); }
+}
+
+/* ---------- خطة الأسبوع ---------- */
+function renderPlan(){
+  const s=me(); const today=dayNumber(s);
+  return `
+  <div class="hero" style="padding:22px 20px 16px;border-radius:0 0 22px 22px">
+    <h1 style="font-size:21px">خطة الأسبوع الأول</h1>
+    <p>30 دقيقة كل يوم · 10 كلمات جديدة + 10 تدريب + 10 مراجعة</p>
+  </div>
+  <div class="wrap">
+    ${WEEK.map(w=>`
+      <div class="daycard ${w.d===today?'now':''}">
+        <h4>اليوم ${w.d} · ${esc(w.title)} ${w.d===today?'<span class="tag">النهاردة</span>':''}</h4>
+        <div class="row"><span class="mini">10 د</span><div><b>كلمات جديدة:</b> ${esc(w.learn)}</div></div>
+        <div class="row"><span class="mini">10 د</span><div><b>تدريب:</b> ${esc(w.practice)}</div></div>
+        <div class="row"><span class="mini">10 د</span><div><b>مراجعة:</b> ${esc(w.review)}</div></div>
+        <div class="row"><div style="color:#6d28d9;font-weight:700">🎯 الهدف: ${esc(w.goal)}</div></div>
+      </div>`).join('')}
+    <p class="hint">لو يوم فاتك، متزحمش اللي بعده — كمّل من اليوم اللي وقفت عنده، والمراجعة هتلحق نفسها.</p>
+  </div>`;
+}
+
+/* ---------- تقدّمي ---------- */
+function renderStats(){
+  const s=me();
+  const totalWords=Object.keys(s.srs).length;
+  const learned=Object.values(s.srs).filter(x=>x.box>=2).length;
+  const acc=s.ans?Math.round(s.ok/s.ans*100):0;
+  const daysDone=Object.keys(s.days).filter(k=>s.days[k].done).length;
+  const minsAll=Object.values(s.days).reduce((n,d)=>n+(d.minutes||0),0);
+  const weak=Object.entries(s.srs).filter(([,v])=>v.box<2).map(([k])=>ALL_WORDS[k]).filter(Boolean).slice(0,8);
+  return `
+  <div class="hero" style="padding:22px 20px 16px;border-radius:0 0 22px 22px">
+    <h1 style="font-size:21px">تقدّم ${esc(s.name)}</h1>
+    <p>${esc(s.grade)} · ${daysDone} يوم مكتمل · ${Math.round(minsAll)} دقيقة ألماني</p>
+  </div>
+  <div class="wrap">
+    <div class="stats3" style="margin-top:4px">
+      <div class="stat"><b>${s.xp}</b><span>XP</span></div>
+      <div class="stat"><b>🔥 ${s.streak}</b><span>أيام متتالية</span></div>
+      <div class="stat"><b>${acc}%</b><span>دقة الإجابات</span></div>
+    </div>
+    <div class="card" style="margin:12px 0 0">
+      <h3>الكلمات</h3>
+      <div class="mrow"><span>كلمات اتعرّضت لها</span><b>${totalWords}</b></div>
+      <div class="mrow"><span>كلمات ثابتة (اتراجعت مرتين+)</span><b>${learned}</b></div>
+      <div class="mrow"><span>إجمالي إجابات</span><b>${s.ans||0}</b></div>
+    </div>
+    ${weak.length?`<div class="card" style="margin:12px 0 0">
+      <h3>محتاجة مراجعة</h3>
+      ${weak.map(w=>`<div class="mrow"><span class="de">${esc(w.de)}</span><span style="color:#6b6489">${esc(w.ar)} · ${esc(w.pr)}</span></div>`).join('')}
+    </div>`:''}
+    <p class="hint">التقدم محفوظ على الموبايل ده لوحده. لو مسحت بيانات المتصفح، التقدم بيروح.</p>
+    <button class="btn ghost" style="margin-top:14px" onclick="show('welcome')">تبديل الطالب</button>
+  </div>`;
+}
+
+/* ---------- الرسم والتنقل ---------- */
+function render(){
+  const app=$('#app');
+  let html='', nav=true;
+  if(VIEW==='welcome'){ html=renderWelcome(); nav=false; }
+  else if(VIEW==='newstudent'){ html=renderNewStudent(); nav=false; }
+  else if(VIEW==='home'){ html=renderHome(); }
+  else if(VIEW==='session'){ html=renderSession(); nav=false; }
+  else if(VIEW==='result'){ html=renderResult(); nav=false; }
+  else if(VIEW==='plan'){ html=renderPlan(); }
+  else if(VIEW==='stats'){ html=renderStats(); }
+  app.innerHTML = `<div class="screen on">${html}</div>
+    ${nav?`<div class="nav">
+      <button class="${VIEW==='home'?'on':''}" onclick="show('home')"><span class="i">🏠</span>البيت</button>
+      <button class="${VIEW==='plan'?'on':''}" onclick="show('plan')"><span class="i">🗓️</span>خطتي</button>
+      <button class="${VIEW==='stats'?'on':''}" onclick="show('stats')"><span class="i">📊</span>تقدّمي</button>
+    </div>`:''}
+    <div class="fb" id="fb"></div>`;
+  if(VIEW==='session') tick();
+}
+let clock=null;
+function tick(){
+  if(clock) clearInterval(clock);
+  clock=setInterval(()=>{
+    const el=$('#tclock'); if(!el||!S) return;
+    const sec=Math.floor((Date.now()-S.t0)/1000);
+    el.textContent=Math.floor(sec/60)+':'+String(sec%60).padStart(2,'0');
+  },1000);
+}
+
+/* ---------- اختبار تلقائي (للمراجعة الداخلية فقط) ---------- */
+function autoPlay(){
+  setTimeout(()=>{
+    if(VIEW==='result'){
+      if(S && S.result && !S.result.all){ afterResult(); setTimeout(autoPlay,60); }
+      return;
+    }
+    if(VIEW!=='session') return;
+    const st=step(); if(!st) return;
+    if(st.kind==='qs'){ const q=st.qs[qSub]; if(!q) return; pick(q.a); setTimeout(()=>{ afterAnswer(); setTimeout(autoPlay,40); },40); }
+    else { nextStep(); setTimeout(autoPlay,40); }
+  },40);
+}
+
+/* ---------- تشغيل ---------- */
+(function boot(){
+  const p=new URLSearchParams(location.search);
+  if(p.get('dev')==='demo'){
+    if(!DB.students.length){ addStudent('مريم','إعدادي 2',COLORS[0]); addStudent('طالب تاني','ابتدائي 6',COLORS[1]); }
+    DB.current=DB.students[0].id; save();
+  }
+  if(me()) VIEW = p.get('dev')? (p.get('screen')||'home') : 'welcome';
+  else VIEW='welcome';
+  if(p.get('lesson')==='1' && me()){
+    startBlock();
+    if(p.get('step')){ S.idx=Math.min(S.steps.length-1, parseInt(p.get('step'),10)||0); render(); }
+    if(p.get('pick')!==null && p.get('pick')!==undefined && p.get('pick')!==''){ setTimeout(()=>pick(parseInt(p.get('pick'),10)||0),50); }
+    if(p.get('auto')) autoPlay();
+    return;
+  }
+  render();
+})();
+</script>
+</body>
+</html>
